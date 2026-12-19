@@ -51,8 +51,21 @@ test('real Neon records flow through API, filters, pages and source health', asy
   await expect(page.locator('.metric-value').first()).toHaveText('39')
   await page.goBack()
   await expect(page.locator('.metric-value').first()).toHaveText('65')
+  // The source is cumulative, so totals change with each refresh. Check that the
+  // snapshot reconciles and the page shows what the API reports, not a fixed count.
+  const healthResponse = await request.get('/api/v1/data-health')
+  expect(healthResponse.ok()).toBe(true)
+  const health = await healthResponse.json()
+  const delays = health.resources.find((row: { kind: string }) => row.kind === 'delays')
+  expect(delays.active_snapshot.id).toBe(snapshot)
+  const { raw_count: raw, accepted_count: accepted, rejected_count: rejected } = delays.quality
+  expect(accepted).toBeGreaterThan(0)
+  expect(accepted + rejected).toBe(raw)
+  const count = (value: number) => new Intl.NumberFormat('en-CA').format(value)
   await page.getByRole('link', { name: 'Data health', exact: true }).click()
-  await expect(page.getByText('107,349 / 0', { exact: true })).toBeVisible()
+  await expect(
+    page.getByText(`${count(accepted)} / ${count(rejected)}`, { exact: true }),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'About', exact: true }).click()
   await expect(
     page.getByRole('heading', { name: 'Keep the explorer on your iPhone', exact: true }),

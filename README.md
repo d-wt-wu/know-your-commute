@@ -4,7 +4,7 @@ An independent project by **Wentao Wu** for exploring historical reported TTC bu
 
 **[Open the website](https://know-your-commute.onrender.com)** · [Release verification](docs/public-website.md)
 
-The app runs on Render Free with **107,349 official records** in Neon PostgreSQL and a separate read-only API login. Two desktop/mobile journeys passed against the public HTTPS website, including real filters, pagination and source health. The Python/isolated browser/container checks also passed on PostgreSQL 17 and 18. A free instance can take about a minute to wake after inactivity. See [Neon setup/results](docs/neon-setup.md) and [progress](docs/progress.md).
+The app runs on Render Free with official TTC records in Neon PostgreSQL and a separate read-only API login. The first hosted import (5 November 2026) loaded **107,349 records**; the source is cumulative, so see [Data health](https://know-your-commute.onrender.com/data-health) for the current count and dates. Two desktop/mobile journeys passed against the public HTTPS website, including real filters, pagination and source health. The Python/isolated browser/container checks also passed on PostgreSQL 17 and 18. A free instance can take about a minute to wake after inactivity. See [Neon setup/results](docs/neon-setup.md) and [progress](docs/progress.md).
 
 Record counts cannot establish a bus trip's delay probability or rank route reliability: this source has no scheduled/operated-trip denominator. Recorded delay minutes describe delay to the following bus's schedule. They are not passenger-minutes lost. This is historical data, not live arrivals.
 
